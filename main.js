@@ -179,4 +179,17 @@
       kick();
     });
   });
+  // Playground: size Wordle guess bars from their counts, grow them in on first view
+  document.querySelectorAll(".wd-dist").forEach((list) => {
+    const rows = [...list.children];
+    const max = Math.max(1, ...rows.map((r) => +r.dataset.n || 0));
+    rows.forEach((r) => {
+      const n = +r.dataset.n || 0;
+      r.querySelector("b").dataset.n = n;
+      r.classList.toggle("top", n === max);
+      r.setAttribute("aria-label", `${n} won in ${r.firstElementChild.textContent}`);
+    });
+    const grow = () => rows.forEach((r) => r.style.setProperty("--w", `${((+r.dataset.n || 0) / max) * 100}%`));
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { grow(); o.disconnect(); } }, { threshold: 0.3 }).observe(list);
+  });
 })();
