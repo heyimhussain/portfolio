@@ -343,6 +343,9 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 @media (max-width: 800px) {
   .play-card { padding: 22px 20px 24px; }
   .pc-stats dd { font-size: 32px; }
+  .pc-badges { gap: 18px 14px; }
+  .pc-badges li { width: 92px; font-size: 14px; }
+  .pc-badges img { width: 80px; height: 80px; }
 }
 
 /* Trophies sub-groups: certifications on top, games/apps below */
