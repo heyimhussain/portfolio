@@ -179,7 +179,7 @@
       kick();
     });
   });
-  // Playground: size Wordle guess bars from their counts, grow them in on first view
+  // Trophies: size Wordle guess bars from their counts, grow them in on first view
   document.querySelectorAll(".wd-dist").forEach((list) => {
     const rows = [...list.children];
     const max = Math.max(1, ...rows.map((r) => +r.dataset.n || 0));
