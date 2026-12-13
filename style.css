@@ -339,3 +339,12 @@ section[id], footer[id] { scroll-margin-top: 80px; }
   .play-card { padding: 22px 20px 24px; }
   .pc-stats dd { font-size: 32px; }
 }
+
+/* Trophies sub-groups: certifications on top, games/apps below */
+.tr-sub { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -.01em; margin: 0 0 20px; }
+.certs + .tr-sub { margin-top: 64px; }
+.certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 40px; }
+.cert { padding: 20px 0; border-top: 1px solid var(--line); }
+.cert-when { display: block; color: var(--teal); font-size: 13px; margin-bottom: 8px; }
+.cert h4 { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -.02em; line-height: 1.2; }
+.cert p { color: #b9b9b3; margin: 4px 0 12px; }
