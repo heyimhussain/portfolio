@@ -192,4 +192,20 @@
     const grow = () => rows.forEach((r) => r.style.setProperty("--w", `${((+r.dataset.n || 0) / max) * 100}%`));
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { grow(); o.disconnect(); } }, { threshold: 0.3 }).observe(list);
   });
+  // Letterboxd: size rating bars from their counts, label them, grow in on first view
+  document.querySelectorAll(".lb-bars").forEach((list) => {
+    const rows = [...list.children];
+    const max = Math.max(1, ...rows.map((r) => +r.dataset.n || 0));
+    const stars = (i) => "★".repeat(Math.floor((i + 1) / 2)) + ((i + 1) % 2 ? "½" : "");
+    const total = rows.reduce((a, r) => a + (+r.dataset.n || 0), 0);
+    rows.forEach((r, i) => {
+      const n = +r.dataset.n || 0;
+      r.dataset.tip = `${n} × ${stars(i)}`;
+      r.classList.toggle("top", n === max);
+      r.setAttribute("aria-label", `${n} films rated ${(i + 1) / 2} stars`);
+    });
+    list.setAttribute("aria-label", `Ratings of ${total} films, from half a star to five stars`);
+    const grow = () => rows.forEach((r) => r.style.setProperty("--h", `${((+r.dataset.n || 0) / max) * 100}%`));
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { grow(); o.disconnect(); } }, { threshold: 0.3 }).observe(list);
+  });
 })();

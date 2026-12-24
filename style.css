@@ -381,3 +381,19 @@ a.pc-src:hover { color: var(--teal); border-color: var(--teal); }
   .pc-compact li { width: auto; font-size: 12px; }
   .pc-compact img { width: 56px; height: 56px; }
 }
+
+/* Letterboxd ratings histogram */
+.lb-star { font-size: .55em; margin-left: 2px; color: #00e054; vertical-align: .35em; }
+.lb-hist { padding-top: 22px; }
+.lb-bars { list-style: none; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; align-items: end; height: 96px; }
+.lb-bars li { position: relative; height: 100%; display: flex; align-items: flex-end; }
+.lb-bars b { display: block; width: 100%; height: var(--h, 0%); min-height: 3px; background: #3a3a3c; border-radius: 3px 3px 0 0; transition: height .9s cubic-bezier(.2,.8,.2,1), background .2s; }
+.lb-bars li.top b { background: #00e054; }
+.lb-bars li:hover b { background: var(--teal); }
+.lb-bars li::after { content: attr(data-tip); position: absolute; bottom: calc(var(--h, 0%) + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px; color: var(--ink); background: #1c1c1c; border: 1px solid #2e2e2e; border-radius: 6px; padding: 2px 8px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 2; }
+.lb-bars li:hover::after, .lb-bars li.top::after { opacity: 1; }
+.lb-bars:hover li.top:not(:hover)::after { opacity: 0; }
+.lb-axis { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 13px; color: #00e054; letter-spacing: 1px; }
+
+.lb-bars li:nth-child(-n+2)::after { left: 0; transform: none; }
+.lb-bars li:nth-last-child(-n+2)::after { left: auto; right: 0; transform: none; }
