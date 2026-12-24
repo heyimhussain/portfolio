@@ -309,7 +309,8 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 
 /* ===== TROPHIES (stats & badges from games/apps) ===== */
 .play-lede { color: var(--muted); font-size: 18px; max-width: 72ch; margin: -14px 0 40px; }
-.play-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 24px; align-items: start; }
+.play-grid { columns: 2 380px; column-gap: 24px; }
+.play-grid > .play-card { break-inside: avoid; margin-bottom: 24px; }
 .play-card { background: #0d0d0d; border: 1px solid var(--line); border-radius: 20px; padding: 28px 30px 30px; }
 .pc-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
 .pc-head h3 { font-family: var(--display); font-weight: 500; font-size: 30px; letter-spacing: -.03em; line-height: 1; }
@@ -346,6 +347,10 @@ section[id], footer[id] { scroll-margin-top: 80px; }
   .pc-badges { gap: 18px 14px; }
   .pc-badges li { width: 92px; font-size: 14px; }
   .pc-badges img { width: 80px; height: 80px; }
+  .pc-head { gap: 10px; }
+  .pc-head h3 { font-size: 26px; }
+  .pc-icon-wide { width: 42px; height: 15px; }
+  .pc-src { font-size: 12px; padding: 4px 10px; }
 }
 
 /* Trophies sub-groups: certifications on top, games/apps below */
@@ -356,3 +361,13 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 .cert-when { display: block; color: var(--teal); font-size: 13px; margin-bottom: 8px; }
 .cert h4 { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -.02em; line-height: 1.2; }
 .cert p { color: #b9b9b3; margin: 4px 0 12px; }
+
+/* Letterboxd card */
+.show-sm { display: none; }
+.pc-icon-wide { width: 55px; height: 20px; border-radius: 0; box-shadow: none; }
+a.pc-src { transition: color .25s, border-color .25s; }
+a.pc-src:hover { color: var(--teal); border-color: var(--teal); }
+.lb-favs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.lb-favs img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px #2e2e2e; transition: transform .25s; }
+.lb-favs img:hover { transform: translateY(-4px); }
+@media (max-width: 800px) { .show-sm { display: inline; } }
