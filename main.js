@@ -192,20 +192,29 @@
     const grow = () => rows.forEach((r) => r.style.setProperty("--w", `${((+r.dataset.n || 0) / max) * 100}%`));
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { grow(); o.disconnect(); } }, { threshold: 0.3 }).observe(list);
   });
-  // Letterboxd: size rating bars from their counts, label them, grow in on first view
+  // Letterboxd: heights/labels are in the HTML so the chart works without JS;
+  // this recomputes them from data-n, grows the bars in, and lets taps show counts.
   document.querySelectorAll(".lb-bars").forEach((list) => {
     const rows = [...list.children];
-    const max = Math.max(1, ...rows.map((r) => +r.dataset.n || 0));
+    const nums = rows.map((r) => +r.dataset.n || 0);
+    const max = Math.max(1, ...nums);
     const stars = (i) => "★".repeat(Math.floor((i + 1) / 2)) + ((i + 1) % 2 ? "½" : "");
-    const total = rows.reduce((a, r) => a + (+r.dataset.n || 0), 0);
     rows.forEach((r, i) => {
-      const n = +r.dataset.n || 0;
-      r.dataset.tip = `${n} × ${stars(i)}`;
-      r.classList.toggle("top", n === max);
-      r.setAttribute("aria-label", `${n} films rated ${(i + 1) / 2} stars`);
+      r.style.setProperty("--h", `${(nums[i] / max) * 100}%`);
+      r.dataset.tip = `${nums[i]} × ${stars(i)}`;
+      r.classList.toggle("top", nums[i] === max);
+      r.setAttribute("aria-label", `${nums[i]} films rated ${(i + 1) / 2} stars`);
+      r.addEventListener("click", () => {
+        const on = !r.classList.contains("on");
+        rows.forEach((x) => x.classList.remove("on"));
+        r.classList.toggle("on", on);
+        list.classList.toggle("picked", on);
+      });
     });
-    list.setAttribute("aria-label", `Ratings of ${total} films, from half a star to five stars`);
-    const grow = () => rows.forEach((r) => r.style.setProperty("--h", `${((+r.dataset.n || 0) / max) * 100}%`));
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { grow(); o.disconnect(); } }, { threshold: 0.3 }).observe(list);
+    if (!("IntersectionObserver" in window)) return;
+    list.classList.add("lb-wait");
+    new IntersectionObserver(([e], o) => {
+      if (e.isIntersecting) { requestAnimationFrame(() => list.classList.remove("lb-wait")); o.disconnect(); }
+    }, { threshold: 0.2 }).observe(list);
   });
 })();

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -174,9 +174,9 @@
           <li><img src="assets/film-shutter-island.jpg" alt="Shutter Island" title="Shutter Island" width="150" height="225" loading="lazy"></li>
         </ul>
         <h4>Ratings</h4>
-        <!-- counts of films rated ½★ to 5★, from the Letterboxd export; bars size themselves -->
+        <!-- counts of films rated ½★ to 5★, from the Letterboxd export. To update: change data-n; main.js recomputes heights, labels and the highlight -->
         <div class="lb-hist">
-          <ol class="lb-bars"><li data-n="6"><b></b></li><li data-n="11"><b></b></li><li data-n="14"><b></b></li><li data-n="17"><b></b></li><li data-n="33"><b></b></li><li data-n="113"><b></b></li><li data-n="230"><b></b></li><li data-n="104"><b></b></li><li data-n="15"><b></b></li><li data-n="5"><b></b></li></ol>
+          <ol class="lb-bars" aria-label="Ratings of 548 films, from half a star to five stars"><li data-n="6" data-tip="6 × ½" style="--h:2.6%" aria-label="6 films rated 0.5 stars"><b></b></li><li data-n="11" data-tip="11 × ★" style="--h:4.8%" aria-label="11 films rated 1 stars"><b></b></li><li data-n="14" data-tip="14 × ★½" style="--h:6.1%" aria-label="14 films rated 1.5 stars"><b></b></li><li data-n="17" data-tip="17 × ★★" style="--h:7.4%" aria-label="17 films rated 2 stars"><b></b></li><li data-n="33" data-tip="33 × ★★½" style="--h:14.3%" aria-label="33 films rated 2.5 stars"><b></b></li><li data-n="113" data-tip="113 × ★★★" style="--h:49.1%" aria-label="113 films rated 3 stars"><b></b></li><li data-n="230" data-tip="230 × ★★★½" class="top" style="--h:100.0%" aria-label="230 films rated 3.5 stars"><b></b></li><li data-n="104" data-tip="104 × ★★★★" style="--h:45.2%" aria-label="104 films rated 4 stars"><b></b></li><li data-n="15" data-tip="15 × ★★★★½" style="--h:6.5%" aria-label="15 films rated 4.5 stars"><b></b></li><li data-n="5" data-tip="5 × ★★★★★" style="--h:2.2%" aria-label="5 films rated 5 stars"><b></b></li></ol>
           <div class="lb-axis" aria-hidden="true"><span>½</span><span>★★★★★</span></div>
         </div>
       </article>
@@ -372,6 +372,6 @@
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script src="main.js?v=3"></script>
 </body>
 </html>
