@@ -334,19 +334,19 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 .wd-dist b::after { content: attr(data-n); }
 
 .pc-icon { width: 34px; height: 34px; border-radius: 5px; box-shadow: 0 0 0 1px #2e2e2e; }
-.pc-badges { display: flex; flex-wrap: wrap; gap: 20px 36px; }
-.pc-badges li { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 140px; text-align: center; text-wrap: balance; font-family: var(--display); font-weight: 500; font-size: 17px; line-height: 1.2; }
-.bd-art { position: relative; display: block; padding-bottom: 12px; }
-.pc-badges img { display: block; width: 96px; height: 96px; }
+.pc-badges { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+.pc-badges li { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 104px; text-align: center; text-wrap: balance; font-family: var(--display); font-weight: 500; font-size: 15px; line-height: 1.2; }
+.bd-art { position: relative; display: block; padding-bottom: 10px; }
+.pc-badges img { display: block; width: 68px; height: 68px; }
 .pc-badges small { display: block; margin-top: -4px; font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--muted); }
-.pc-badges .bx { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); padding: 3px 12px; border-radius: 999px; background: var(--ink); color: #0a0a0a; font-family: var(--sans); font-size: 14px; font-weight: 700; line-height: 1.2; }
+.pc-badges .bx { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); padding: 2px 9px; border-radius: 999px; background: var(--ink); color: #0a0a0a; font-family: var(--sans); font-size: 12px; font-weight: 700; line-height: 1.2; }
 
 @media (max-width: 800px) {
   .play-card { padding: 22px 20px 24px; }
   .pc-stats dd { font-size: 32px; }
-  .pc-badges { gap: 18px 14px; }
-  .pc-badges li { width: 92px; font-size: 14px; }
-  .pc-badges img { width: 80px; height: 80px; }
+  .pc-badges { gap: 14px 10px; }
+  .pc-badges li { width: 84px; font-size: 13px; }
+  .pc-badges img { width: 60px; height: 60px; }
   .pc-head { gap: 10px; }
   .pc-head h3 { font-size: 26px; }
   .pc-icon-wide { width: 42px; height: 15px; }
