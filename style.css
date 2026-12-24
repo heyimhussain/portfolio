@@ -371,3 +371,13 @@ a.pc-src:hover { color: var(--teal); border-color: var(--teal); }
 .lb-favs img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px #2e2e2e; transition: transform .25s; }
 .lb-favs img:hover { transform: translateY(-4px); }
 @media (max-width: 800px) { .show-sm { display: inline; } }
+/* compact badge grid (Trailhead): smaller art, short names, 4 per row */
+.pc-badges.pc-compact { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 10px; }
+.pc-compact li { width: auto; gap: 6px; font-size: 14px; }
+.pc-compact .bd-art { padding-bottom: 0; }
+.pc-compact img { width: 64px; height: 64px; }
+@media (max-width: 800px) {
+  .pc-badges.pc-compact { gap: 14px 6px; }
+  .pc-compact li { width: auto; font-size: 12px; }
+  .pc-compact img { width: 56px; height: 56px; }
+}
